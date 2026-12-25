@@ -104,11 +104,8 @@ const apiClientFactory = function(buildAuth, userId, accessKey){
           return get(`v2/customers`)
         },
         getVC: async function(path) {
-          const res = await this.getIngrationKey();
-          const headers = { 
-            IntegrationKey: res.IntegrationKey,
-            // Authorization: await buildAuth('get', path, userId, accessKey) 
-          };
+          // path must include the query string, if any: it is part of what gets signed
+          const headers = { Authorization: await buildAuth('get', path, userId, accessKey) };
           const ret = await axios.get(`https://vc.sophtron.com/${path}`, {headers})
           return ret?.vc || ret;
         }
